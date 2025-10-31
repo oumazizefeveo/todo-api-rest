@@ -1,0 +1,325 @@
+{
+  "info": {
+    "name": "Todo API - Exercice 2.1",
+    "_postman_id": "todo-api-collection",
+    "description": "Collection Postman pour tester l'API REST de gestion de tâches",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET - Récupérer toutes les tâches",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/tasks",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tasks"]
+        },
+        "description": "Récupère la liste complète de toutes les tâches"
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Récupérer une tâche par ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/tasks/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tasks", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "",
+              "description": "ID de la tâche à récupérer"
+            }
+          ]
+        },
+        "description": "Récupère une tâche spécifique par son identifiant UUID"
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Créer une tâche complète",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Faire les courses\",\n  \"description\": \"Acheter du pain et du lait\",\n  \"completed\": false,\n  \"priority\": \"high\",\n  \"dueDate\": \"2025-10-25\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tasks",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tasks"]
+        },
+        "description": "Crée une nouvelle tâche avec tous les champs"
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Créer une tâche minimale",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Tâche rapide\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tasks",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tasks"]
+        },
+        "description": "Crée une tâche avec seulement le titre (champs par défaut)"
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Créer tâche priorité basse",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Nettoyer le bureau\",\n  \"description\": \"Ranger les papiers\",\n  \"priority\": \"low\",\n  \"dueDate\": \"2025-11-15\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tasks",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tasks"]
+        },
+        "description": "Crée une tâche avec priorité basse"
+      },
+      "response": []
+    },
+    {
+      "name": "PUT - Marquer comme complétée",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"completed\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tasks/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tasks", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "",
+              "description": "ID de la tâche à mettre à jour"
+            }
+          ]
+        },
+        "description": "Marque une tâche comme complétée"
+      },
+      "response": []
+    },
+    {
+      "name": "PUT - Modifier la priorité",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"priority\": \"medium\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tasks/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tasks", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "",
+              "description": "ID de la tâche"
+            }
+          ]
+        },
+        "description": "Change la priorité d'une tâche"
+      },
+      "response": []
+    },
+    {
+      "name": "PUT - Mise à jour complète",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Faire les courses (modifié)\",\n  \"description\": \"Acheter du pain, du lait et des œufs\",\n  \"completed\": true,\n  \"priority\": \"low\",\n  \"dueDate\": \"2025-10-30\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tasks/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tasks", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "",
+              "description": "ID de la tâche"
+            }
+          ]
+        },
+        "description": "Met à jour tous les champs d'une tâche"
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE - Supprimer une tâche",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/tasks/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tasks", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "",
+              "description": "ID de la tâche à supprimer"
+            }
+          ]
+        },
+        "description": "Supprime une tâche par son ID"
+      },
+      "response": []
+    },
+    {
+      "name": "TEST - Erreur 404 (tâche inexistante)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/tasks/00000000-0000-0000-0000-000000000000",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tasks", "00000000-0000-0000-0000-000000000000"]
+        },
+        "description": "Test de l'erreur 404 avec un ID inexistant"
+      },
+      "response": []
+    },
+    {
+      "name": "TEST - Erreur 400 (titre manquant)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Tâche sans titre\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tasks",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tasks"]
+        },
+        "description": "Test de validation - titre requis"
+      },
+      "response": []
+    },
+    {
+      "name": "TEST - Erreur 400 (priorité invalide)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Test\",\n  \"priority\": \"urgent\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tasks",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tasks"]
+        },
+        "description": "Test de validation - priorité doit être low/medium/high"
+      },
+      "response": []
+    },
+    {
+      "name": "TEST - Erreur 404 (route inexistante)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/invalid",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "invalid"]
+        },
+        "description": "Test de l'erreur 404 pour une route qui n'existe pas"
+      },
+      "response": []
+    }
+  ]
+}
