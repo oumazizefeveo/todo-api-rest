@@ -133,7 +133,7 @@ git add .
 git commit -m "Initial commit - Todo API REST"
 
 # Ajouter le repository distant
-git remote add origin https://github.com/votre-username/todo-api-rest.git
+git remote add origin https://github.com/oumazizefeveo/todo-api-rest.git
 
 # Pousser le code
 git push -u origin main
